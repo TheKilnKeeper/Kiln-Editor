@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <!-- Allow building net*-windows TFMs on Linux/macOS CI -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+
+    <!--
+      SoulsFormats is shared by every FirstFlame repo and is not copied into them. It is found, in order, from:
+        1. the DS1_VENDOR_DIR environment variable (a folder that contains SoulsFormats\SoulsFormats\SoulsFormats.csproj)
+        2. any parent folder of this repo that has vendor\SoulsFormats\SoulsFormats\SoulsFormats.csproj
+           (this is the layout of the dsr-mega dev repo and of a plain workspace folder)
+    -->
+    <Ds1VendorRoot Condition="'$(DS1_VENDOR_DIR)' != ''">$([MSBuild]::EnsureTrailingSlash('$(DS1_VENDOR_DIR)'))</Ds1VendorRoot>
+    <Ds1VendorParent Condition="'$(Ds1VendorRoot)' == ''">$([MSBuild]::GetDirectoryNameOfFileAbove('$(MSBuildThisFileDirectory)', 'vendor\SoulsFormats\SoulsFormats\SoulsFormats.csproj'))</Ds1VendorParent>
+    <Ds1VendorRoot Condition="'$(Ds1VendorRoot)' == '' and '$(Ds1VendorParent)' != ''">$(Ds1VendorParent)\vendor\</Ds1VendorRoot>
+    <SoulsFormatsProject>$(Ds1VendorRoot)SoulsFormats\SoulsFormats\SoulsFormats.csproj</SoulsFormatsProject>
+  </PropertyGroup>
+</Project>

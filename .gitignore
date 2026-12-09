@@ -1,0 +1,48 @@
+# Build outputs
+bin/
+obj/
+publish/
+
+# MSVC C++ build intermediates (DS1Mod.Injector)
+x64/
+*.obj
+*.iobj
+*.ipdb
+*.tlog
+*.recipe
+*.lastbuildstate
+
+# Claude Code local state
+.claude/scheduled_tasks.lock
+
+# Visual Studio
+.vs/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docobj
+
+# Rider
+.idea/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# OS
+Thumbs.db
+desktop.ini
+DSR-Gadget/
+ListParamsTool/
+luac.out
+
+# Ghidra projects and the dumped game exe used for reverse engineering
+dump/
+*.gpr
+*.rep/
+dsr_dump.lock*
+
+# Throw-away prototypes and test data
+scratch/
